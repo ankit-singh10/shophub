@@ -1,0 +1,192 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Premium Cotton T-Shirt",
+      "price": 29.99,
+      "icon": "👕",
+      "badge": "NEW",
+      "badgeType": "new",
+      "category": "new",
+      "rating": 5,
+      "reviews": 124,
+      "description": "High-quality cotton t-shirt with premium fabric and comfortable fit.",
+      "stock": 50
+    },
+    {
+      "id": 2,
+      "name": "Running Shoes Pro",
+      "price": 89.99,
+      "icon": "👟",
+      "badge": "BESTSELLER",
+      "badgeType": "bestseller",
+      "category": "bestsellers",
+      "rating": 5,
+      "reviews": 248,
+      "description": "Professional running shoes with advanced cushioning technology.",
+      "stock": 30
+    },
+    {
+      "id": 3,
+      "name": "Wireless Headphones",
+      "price": 74.99,
+      "originalPrice": 99.99,
+      "icon": "🎧",
+      "badge": "-25% OFF",
+      "badgeType": "sale",
+      "category": "sale",
+      "rating": 4,
+      "reviews": 89,
+      "description": "Premium wireless headphones with noise cancellation.",
+      "stock": 45
+    },
+    {
+      "id": 4,
+      "name": "Smart Watch X5",
+      "price": 199.99,
+      "icon": "⌚",
+      "badge": "NEW",
+      "badgeType": "new",
+      "category": "new",
+      "rating": 5,
+      "reviews": 156,
+      "description": "Advanced smartwatch with health monitoring features.",
+      "stock": 25
+    },
+    {
+      "id": 5,
+      "name": "Leather Backpack",
+      "price": 129.99,
+      "icon": "💼",
+      "badge": "BESTSELLER",
+      "badgeType": "bestseller",
+      "category": "bestsellers",
+      "rating": 5,
+      "reviews": 312,
+      "description": "Premium leather backpack with multiple compartments.",
+      "stock": 40
+    },
+    {
+      "id": 6,
+      "name": "Smartphone Case",
+      "price": 13.99,
+      "originalPrice": 19.99,
+      "icon": "📱",
+      "badge": "-30% OFF",
+      "badgeType": "sale",
+      "category": "sale",
+      "rating": 4,
+      "reviews": 67,
+      "description": "Protective smartphone case with shock absorption.",
+      "stock": 100
+    },
+    {
+      "id": 7,
+      "name": "Polarized Sunglasses",
+      "price": 49.99,
+      "icon": "🕶️",
+      "badge": "NEW",
+      "badgeType": "new",
+      "category": "new",
+      "rating": 5,
+      "reviews": 94,
+      "description": "UV protection sunglasses with polarized lenses.",
+      "stock": 60
+    },
+    {
+      "id": 8,
+      "name": "Travel Duffel Bag",
+      "price": 79.99,
+      "icon": "🎒",
+      "badge": "BESTSELLER",
+      "badgeType": "bestseller",
+      "category": "bestsellers",
+      "rating": 5,
+      "reviews": 201,
+      "description": "Spacious travel bag with durable construction.",
+      "stock": 35
+    },
+    {
+      "id": 9,
+      "name": "Test Product",
+      "price": 99.99,
+      "icon": "🎁",
+      "badge": "NEW",
+      "badgeType": "new",
+      "category": "new",
+      "description": "A great new product for testing",
+      "stock": 50,
+      "reviews": 0,
+      "rating": 0
+    },
+    {
+      "id": 10,
+      "name": "created by Ankit Singh",
+      "price": 1200,
+      "icon": "🎁",
+      "badge": "NEW",
+      "badgeType": "new",
+      "category": "new",
+      "description": "A great new product for testing",
+      "stock": 50,
+      "reviews": 0,
+      "rating": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "icon": "👕",
+      "name": "Fashion",
+      "items": "250+",
+      "description": "Trendy clothing and accessories"
+    },
+    {
+      "id": 2,
+      "icon": "💻",
+      "name": "Electronics",
+      "items": "180+",
+      "description": "Latest gadgets and devices"
+    },
+    {
+      "id": 3,
+      "icon": "🏠",
+      "name": "Home & Living",
+      "items": "320+",
+      "description": "Everything for your home"
+    },
+    {
+      "id": 4,
+      "icon": "⚽",
+      "name": "Sports",
+      "items": "150+",
+      "description": "Sports equipment and gear"
+    },
+    {
+      "id": 5,
+      "icon": "📚",
+      "name": "Books",
+      "items": "400+",
+      "description": "Books across all genres"
+    },
+    {
+      "id": 6,
+      "icon": "🎨",
+      "name": "Art & Crafts",
+      "items": "200+",
+      "description": "Creative supplies and tools"
+    }
+  ],
+  "deals": {
+    "title": "Flash Sale - Up to 50% Off!",
+    "tag": "LIMITED TIME OFFER",
+    "description": "Hurry! Deal ends in:",
+    "endTime": "2026-02-10T23:59:59"
+  },
+  "stats": {
+    "customers": "10K+",
+    "products": "1500+",
+    "brands": "50+",
+    "satisfaction": "99%"
+  }
+}

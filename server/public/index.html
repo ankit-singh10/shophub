@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .status {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .endpoints {
+            display: grid;
+            gap: 20px;
+        }
+
+        .endpoint-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .endpoint-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .method {
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9em;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .method.get {
+            background: #10b981;
+            color: white;
+        }
+
+        .method.post {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .method.put {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .method.delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .endpoint-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .try-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        .try-button:hover {
+            background: #5568d3;
+        }
+
+        .response-area {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .response-area.show {
+            display: block;
+        }
+
+        .response-box {
+            background: #1e293b;
+            color: #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ ShopHub API</h1>
+            <p>Complete REST API for E-commerce Platform</p>
+            <span class="status">🟢 Server Running</span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalEndpoints">12</div>
+                <div class="stat-label">Total Endpoints</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">GET Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">POST Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">v1.0.0</div>
+                <div class="stat-label">API Version</div>
+            </div>
+        </div>
+
+        <div class="endpoints">
+            <!-- Get All Products -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/products</span>
+                </div>
+                <p class="endpoint-description">Retrieve all products with optional filtering by category, search, and sorting</p>
+                <div class="input-group">
+                    <label>Category (optional):</label>
+                    <input type="text" id="products-category" placeholder="new, bestsellers, sale, or leave empty">
+                </div>
+                <button class="try-button" onclick="fetchProducts()">Try it out</button>
+                <div class="response-area" id="products-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Get Single Product -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/products/:id</span>
+                </div>
+                <p class="endpoint-description">Get a single product by ID</p>
+                <div class="input-group">
+                    <label>Product ID:</label>
+                    <input type="number" id="product-id" placeholder="1" value="1">
+                </div>
+                <button class="try-button" onclick="fetchProduct()">Try it out</button>
+                <div class="response-area" id="product-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Get Categories -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/categories</span>
+                </div>
+                <p class="endpoint-description">Get all product categories</p>
+                <button class="try-button" onclick="fetchCategories()">Try it out</button>
+                <div class="response-area" id="categories-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Get Deals -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/deals</span>
+                </div>
+                <p class="endpoint-description">Get current deals and flash sale information</p>
+                <button class="try-button" onclick="fetchDeals()">Try it out</button>
+                <div class="response-area" id="deals-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Get Stats -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/stats</span>
+                </div>
+                <p class="endpoint-description">Get platform statistics (customers, products, brands, satisfaction)</p>
+                <button class="try-button" onclick="fetchStats()">Try it out</button>
+                <div class="response-area" id="stats-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Create Product -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/api/products</span>
+                </div>
+                <p class="endpoint-description">Create a new product</p>
+                <div class="input-group">
+                    <label>Product JSON:</label>
+                    <textarea id="create-product-data">{"name":"Test Product","price":99.99,"icon":"🎁","badge":"NEW","badgeType":"new","category":"new","description":"A great new product for testing","stock":50}</textarea>
+                </div>
+                <button class="try-button" onclick="createProduct()">Try it out</button>
+                <div class="response-area" id="create-product-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Submit Contact -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/api/contact</span>
+                </div>
+                <p class="endpoint-description">Submit a contact form message</p>
+                <div class="input-group">
+                    <label>Contact Data JSON:</label>
+                    <textarea id="contact-data">{"name":"John Doe","email":"john@example.com","subject":"Product Question","message":"I have a question about your products"}</textarea>
+                </div>
+                <button class="try-button" onclick="submitContact()">Try it out</button>
+                <div class="response-area" id="contact-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Newsletter Subscribe -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-path">/api/newsletter</span>
+                </div>
+                <p class="endpoint-description">Subscribe to newsletter</p>
+                <div class="input-group">
+                    <label>Email:</label>
+                    <input type="email" id="newsletter-email" placeholder="user@example.com">
+                </div>
+                <button class="try-button" onclick="subscribeNewsletter()">Try it out</button>
+                <div class="response-area" id="newsletter-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+
+            <!-- Health Check -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-path">/api/health</span>
+                </div>
+                <p class="endpoint-description">Check server health status</p>
+                <button class="try-button" onclick="checkHealth()">Try it out</button>
+                <div class="response-area" id="health-response">
+                    <div class="response-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '';
+
+        async function makeRequest(url, options = {}) {
+            try {
+                const response = await fetch(url, options);
+                const data = await response.json();
+                return { status: response.status, data };
+            } catch (error) {
+                return { status: 'error', data: { error: error.message } };
+            }
+        }
+
+        function displayResponse(elementId, response) {
+            const responseArea = document.getElementById(elementId);
+            const responseBox = responseArea.querySelector('.response-box');
+            responseBox.textContent = JSON.stringify(response, null, 2);
+            responseArea.classList.add('show');
+        }
+
+        async function fetchProducts() {
+            const category = document.getElementById('products-category').value;
+            const url = category ? `/api/products?category=${category}` : '/api/products';
+            const response = await makeRequest(url);
+            displayResponse('products-response', response);
+        }
+
+        async function fetchProduct() {
+            const id = document.getElementById('product-id').value;
+            const response = await makeRequest(`/api/products/${id}`);
+            displayResponse('product-response', response);
+        }
+
+        async function fetchCategories() {
+            const response = await makeRequest('/api/categories');
+            displayResponse('categories-response', response);
+        }
+
+        async function fetchDeals() {
+            const response = await makeRequest('/api/deals');
+            displayResponse('deals-response', response);
+        }
+
+        async function fetchStats() {
+            const response = await makeRequest('/api/stats');
+            displayResponse('stats-response', response);
+        }
+
+        async function createProduct() {
+            try {
+                const data = JSON.parse(document.getElementById('create-product-data').value);
+                const response = await makeRequest('/api/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                displayResponse('create-product-response', response);
+            } catch (error) {
+                displayResponse('create-product-response', { error: 'Invalid JSON: ' + error.message });
+            }
+        }
+
+        async function submitContact() {
+            try {
+                const data = JSON.parse(document.getElementById('contact-data').value);
+                const response = await makeRequest('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                displayResponse('contact-response', response);
+            } catch (error) {
+                displayResponse('contact-response', { error: 'Invalid JSON: ' + error.message });
+            }
+        }
+
+        async function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value;
+            const response = await makeRequest('/api/newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            displayResponse('newsletter-response', response);
+        }
+
+        async function checkHealth() {
+            const response = await makeRequest('/api/health');
+            displayResponse('health-response', response);
+        }
+    </script>
+</body>
+</html>
